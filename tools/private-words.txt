@@ -1,0 +1,17 @@
+# local only, never committed (see .gitignore). one regular expression per line.
+\bDLL\b
+inject
+game memory
+game process
+scripting::
+anti.?cheat
+bypass
+\bhwid\b
+spoof
+\bIDA\b
+\bCS2\b
+session\.pd
+\bbots\b
+placeholder\)
+double.?shot
+\bESP\b

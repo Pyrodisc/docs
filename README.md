@@ -134,10 +134,10 @@ Each game's guide explains the additions to the shared engine API: [Trove](trove
 
 | Game | Scripts |
 |---|---|
-| Trove | [hello.lua](trove/examples/hello.lua), [chat_logger.lua](trove/examples/chat_logger.lua), [player_names.lua](trove/examples/player_names.lua) |
-| CS2 | [status_overlay.lua](cs2/examples/status_overlay.lua), [player_probe.lua](cs2/examples/player_probe.lua), [hud_theme.lua](cs2/examples/hud_theme.lua), [weapon_profiles.lua](cs2/examples/weapon_profiles.lua), [and more](cs2/examples/README.md) |
-| Warframe | [hello_status.lua](warframe/examples/hello_status.lua), [feature_control.lua](warframe/examples/feature_control.lua), [entity_chat.lua](warframe/examples/entity_chat.lua), [net_log.lua](warframe/examples/net_log.lua) |
-| GTA5 | The `gta` library examples are in the [GTA5 guide](gta5/README.md) |
+| Trove | [hello.lua](trove/examples/hello.lua), [chat_logger.lua](trove/examples/chat_logger.lua), [player_names.lua](trove/examples/player_names.lua), [key_status.lua](trove/examples/key_status.lua), [chat_alert.lua](trove/examples/chat_alert.lua), [and more](trove/examples/README.md) |
+| CS2 | [hello.lua](cs2/examples/hello.lua), [status_bar.lua](cs2/examples/status_bar.lua), [player_list.lua](cs2/examples/player_list.lua), [trace_demo.lua](cs2/examples/trace_demo.lua), [aim_stats.lua](cs2/examples/aim_stats.lua), [and more](cs2/examples/README.md) |
+| Warframe | [status_panel.lua](warframe/examples/status_panel.lua), [entity_overlay.lua](warframe/examples/entity_overlay.lua), [command_box.lua](warframe/examples/command_box.lua), [teleport_tools.lua](warframe/examples/teleport_tools.lua), [and more](warframe/examples/README.md) |
+| GTA5 | [hello.lua](gta5/examples/hello.lua), [player_list.lua](gta5/examples/player_list.lua), [chat_log.lua](gta5/examples/chat_log.lua), [natives_demo.lua](gta5/examples/natives_demo.lua), [stats_reader.lua](gta5/examples/stats_reader.lua) |
 
 ## Read it on the site
 

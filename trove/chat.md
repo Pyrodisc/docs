@@ -1,4 +1,4 @@
-# chat
+﻿# chat
 
 ## chat.print
 
@@ -33,7 +33,7 @@ Sends a whisper to a player name.
 chat.run(command_line) -> boolean
 ```
 
-Runs one of the client's chat commands as if it was typed in the game chat. Returns `false` when the command does not exist.
+Runs a Pyrodisc chat command as if it was typed in the game chat, for example `chat.run("fly")`. Returns `false` when the command does not exist.
 
 ## Example
 

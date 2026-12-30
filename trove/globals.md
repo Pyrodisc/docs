@@ -22,7 +22,7 @@ require(name) -> any
 
 | Parameter | Type | Description |
 |---|---|---|
-| `name` | string | Module name. `.` separates folders: `"lib.util"` loads `.pyrodisc/scripts/lib/util.lua`. |
+| `name` | string | Module name. `.` separates folders: `"lib.util"` loads `lib/util.lua` from the scripts folder. |
 
 Runs the module once and caches what it returns (`true` if it returns nothing). Names cannot leave the scripts folder. Raises an error if the module is missing.
 

@@ -2,6 +2,14 @@
 
 Controls are shown on the script's own page inside the Scripts tab (the settings icon in its row), one card per group. Values are saved per script and restored when the script loads again.
 
+## ui.tab
+
+```lua
+ui.tab(name, icon)
+```
+
+Gives the script its own sidebar entry while it runs, under **Script tabs**, showing the script's groups. `name` is the entry's text. `icon` is a menu icon name, optional (without a known one a terminal icon is shown).
+
 ## ui.create
 
 ```lua

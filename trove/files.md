@@ -1,6 +1,6 @@
 # files
 
-Files live in `.pyrodisc/scripts/data/`. Paths are relative with `/` (or `\`) separators. Absolute paths, drive letters, `..`, empty segments and names that end in a dot or space are rejected. Files are limited to 8 MB.
+Files live in `Documents\Trove\.pyrodisc\scripts\data\`. Paths are relative with `/` (or `\`) separators. Absolute paths, drive letters, `..`, empty segments and names that end in a dot or space are rejected. Files are limited to 8 MB.
 
 ## files.read
 

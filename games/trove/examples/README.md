@@ -14,4 +14,4 @@ Complete scripts you can copy into `Documents\Trove\.pyrodisc\scripts\` and load
 
 To try one, save the file in `Documents\Trove\.pyrodisc\scripts\`, open the Scripts page and press **Load** in its row. The [Lua scripting guide](../README.md) explains how scripts are loaded and run.
 
-The examples are licensed under the [MIT License](../../LICENSE-CODE).
+The examples are licensed under the [MIT License](../../../LICENSE-CODE).

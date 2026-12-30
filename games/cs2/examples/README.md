@@ -25,4 +25,4 @@ Complete scripts you can copy into `Documents\CS2\.pyrodisc\scripts\` and load f
 
 The [Lua scripting guide](../README.md) explains how scripts are loaded and run, and [lua-api.md](../lua-api.md) has the full reference.
 
-The examples are licensed under the [MIT License](../../LICENSE-CODE).
+The examples are licensed under the [MIT License](../../../LICENSE-CODE).

@@ -12,4 +12,4 @@ Complete scripts you can copy into `Documents\GTA5\.pyrodisc\scripts\` and load 
 
 The [Lua scripting guide](../README.md) explains how scripts are loaded and run and documents the `gta` library.
 
-The examples are licensed under the [MIT License](../../LICENSE-CODE).
+The examples are licensed under the [MIT License](../../../LICENSE-CODE).

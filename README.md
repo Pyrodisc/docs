@@ -26,26 +26,26 @@ Everything a script author needs: how scripts run, every library, event and type
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3><a href="trove/README.md">Lua scripting for Trove</a></h3>
+      <h3><a href="games/trove/README.md">Lua scripting for Trove</a></h3>
       <p>The guide to start with: where scripts go, how they are loaded and run, the sandbox, the script editor and the Lua console.</p>
-      <p><sub><a href="trove/README.md">trove/README.md</a></sub></p>
+      <p><sub><a href="games/trove/README.md">trove/README.md</a></sub></p>
     </td>
     <td width="50%" valign="top">
-      <h3><a href="cs2/README.md">Lua scripting for CS2</a></h3>
+      <h3><a href="games/cs2/README.md">Lua scripting for CS2</a></h3>
       <p>The CS2 guide and the full bindings reference: entities, events, trace, simulation, rendering and more.</p>
-      <p><sub><a href="cs2/README.md">cs2/README.md</a>, <a href="cs2/lua-api.md">cs2/lua-api.md</a></sub></p>
+      <p><sub><a href="games/cs2/README.md">cs2/README.md</a>, <a href="games/cs2/lua-api.md">cs2/lua-api.md</a></sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><a href="warframe/README.md">Lua scripting for Warframe</a></h3>
+      <h3><a href="games/warframe/README.md">Lua scripting for Warframe</a></h3>
       <p>The Warframe guide: the <code>game</code> table, event forwarding, feature operations and the game commands.</p>
-      <p><sub><a href="warframe/README.md">warframe/README.md</a></sub></p>
+      <p><sub><a href="games/warframe/README.md">warframe/README.md</a></sub></p>
     </td>
     <td width="50%" valign="top">
-      <h3><a href="gta5/README.md">Lua scripting for GTA5</a></h3>
+      <h3><a href="games/gta5/README.md">Lua scripting for GTA5</a></h3>
       <p>The GTA5 guide: the <code>gta</code> library for natives, script globals, players, stats, tunables and transactions.</p>
-      <p><sub><a href="gta5/README.md">gta5/README.md</a></sub></p>
+      <p><sub><a href="games/gta5/README.md">gta5/README.md</a></sub></p>
     </td>
   </tr>
   <tr>
@@ -99,7 +99,7 @@ events.render:set(function()
 end)
 ```
 
-Each game's guide explains the additions to the shared engine API: [Trove](trove/README.md), [CS2](cs2/README.md), [Warframe](warframe/README.md) and [GTA5](gta5/README.md).
+Each game's guide explains the additions to the shared engine API: [Trove](games/trove/README.md), [CS2](games/cs2/README.md), [Warframe](games/warframe/README.md) and [GTA5](games/gta5/README.md).
 
 ## Lua API reference
 
@@ -107,37 +107,37 @@ Each game's guide explains the additions to the shared engine API: [Trove](trove
 
 | Game | Reference |
 |---|---|
-| Trove | [Guide and library pages](trove/README.md) below |
-| CS2 | [CS2 bindings](cs2/lua-api.md) |
-| Warframe | [Warframe `game` table and commands](warframe/README.md) |
-| GTA5 | [The `gta` library](gta5/README.md) |
+| Trove | [Guide and library pages](games/trove/README.md) below |
+| CS2 | [CS2 bindings](games/cs2/lua-api.md) |
+| Warframe | [Warframe `game` table and commands](games/warframe/README.md) |
+| GTA5 | [The `gta` library](games/gta5/README.md) |
 
 ### Shared engine libraries
 
 | Page | What it has |
 |---|---|
-| [globals](trove/globals.md) | `print`, `require`, `load`, `loadstring` |
-| [events](trove/events.md) | `events.render`, `tick`, `chat_message`, `net_recv`, ... |
-| [ui](trove/ui.md) | `ui.create`, switches, sliders, combos, inputs, colors, buttons |
-| [render](trove/render.md) | drawing on the screen, world to screen |
-| [entity](trove/entity.md) | players, enemies and other entities from the network state |
-| [network](trove/network.md) | send any NetEvent, parameter builders |
-| [chat](trove/chat.md) | print, send, whisper, run a chat command |
-| [menu](trove/menu.md) | read and write the settings of the menu |
-| [files](trove/files.md) | read and write files in the script data folder |
-| [common](trove/common.md) | time, keys, notifications |
-| [vector](trove/vector.md) | `vector` type |
-| [color](trove/color.md) | `color` type |
-| [Script editor](trove/editor.md) | the in-game editor and its keys |
+| [globals](games/trove/globals.md) | `print`, `require`, `load`, `loadstring` |
+| [events](games/trove/events.md) | `events.render`, `tick`, `chat_message`, `net_recv`, ... |
+| [ui](games/trove/ui.md) | `ui.create`, switches, sliders, combos, inputs, colors, buttons |
+| [render](games/trove/render.md) | drawing on the screen, world to screen |
+| [entity](games/trove/entity.md) | players, enemies and other entities from the network state |
+| [network](games/trove/network.md) | send any NetEvent, parameter builders |
+| [chat](games/trove/chat.md) | print, send, whisper, run a chat command |
+| [menu](games/trove/menu.md) | read and write the settings of the menu |
+| [files](games/trove/files.md) | read and write files in the script data folder |
+| [common](games/trove/common.md) | time, keys, notifications |
+| [vector](games/trove/vector.md) | `vector` type |
+| [color](games/trove/color.md) | `color` type |
+| [Script editor](games/trove/editor.md) | the in-game editor and its keys |
 
 ## Example scripts
 
 | Game | Scripts |
 |---|---|
-| Trove | [hello.lua](trove/examples/hello.lua), [chat_logger.lua](trove/examples/chat_logger.lua), [player_names.lua](trove/examples/player_names.lua), [key_status.lua](trove/examples/key_status.lua), [chat_alert.lua](trove/examples/chat_alert.lua), [and more](trove/examples/README.md) |
-| CS2 | [hello.lua](cs2/examples/hello.lua), [status_bar.lua](cs2/examples/status_bar.lua), [player_list.lua](cs2/examples/player_list.lua), [trace_demo.lua](cs2/examples/trace_demo.lua), [aim_stats.lua](cs2/examples/aim_stats.lua), [and more](cs2/examples/README.md) |
-| Warframe | [status_panel.lua](warframe/examples/status_panel.lua), [entity_overlay.lua](warframe/examples/entity_overlay.lua), [command_box.lua](warframe/examples/command_box.lua), [teleport_tools.lua](warframe/examples/teleport_tools.lua), [and more](warframe/examples/README.md) |
-| GTA5 | [hello.lua](gta5/examples/hello.lua), [player_list.lua](gta5/examples/player_list.lua), [chat_log.lua](gta5/examples/chat_log.lua), [natives_demo.lua](gta5/examples/natives_demo.lua), [stats_reader.lua](gta5/examples/stats_reader.lua) |
+| Trove | [hello.lua](games/trove/examples/hello.lua), [chat_logger.lua](games/trove/examples/chat_logger.lua), [player_names.lua](games/trove/examples/player_names.lua), [key_status.lua](games/trove/examples/key_status.lua), [chat_alert.lua](games/trove/examples/chat_alert.lua), [and more](games/trove/examples/README.md) |
+| CS2 | [hello.lua](games/cs2/examples/hello.lua), [status_bar.lua](games/cs2/examples/status_bar.lua), [player_list.lua](games/cs2/examples/player_list.lua), [trace_demo.lua](games/cs2/examples/trace_demo.lua), [aim_stats.lua](games/cs2/examples/aim_stats.lua), [and more](games/cs2/examples/README.md) |
+| Warframe | [status_panel.lua](games/warframe/examples/status_panel.lua), [entity_overlay.lua](games/warframe/examples/entity_overlay.lua), [command_box.lua](games/warframe/examples/command_box.lua), [teleport_tools.lua](games/warframe/examples/teleport_tools.lua), [and more](games/warframe/examples/README.md) |
+| GTA5 | [hello.lua](games/gta5/examples/hello.lua), [player_list.lua](games/gta5/examples/player_list.lua), [chat_log.lua](games/gta5/examples/chat_log.lua), [natives_demo.lua](games/gta5/examples/natives_demo.lua), [stats_reader.lua](games/gta5/examples/stats_reader.lua) |
 
 ## Read it on the site
 

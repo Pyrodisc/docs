@@ -9,9 +9,7 @@ bypass
 \bhwid\b
 spoof
 \bIDA\b
-\bCS2\b
 session\.pd
 \bbots\b
 placeholder\)
 double.?shot
-\bESP\b

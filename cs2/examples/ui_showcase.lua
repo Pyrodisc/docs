@@ -1,0 +1,21 @@
+-- a group with every control type, on the Scripts page and in a sidebar tab of its own
+ui.tab("Showcase", "sliders")
+local main = ui.create("Showcase", "sliders")
+local enabled = main:switch("Enable features", true)
+	:tooltip("Turns the demo on or off")
+local speed = main:slider("Speed", 0, 100, 50, "%.1f")
+local mode = main:combo("Mode", { "Legit", "Rage", "None" }, 2)
+local name = main:input("Name", "script")
+local accent = main:color_picker("Color", color(255, 140, 107, 255))
+main:button("Run action", function()
+	print("button pressed")
+end)
+main:label("Values are printed when they change")
+
+enabled:set_callback(function(el) print("enabled=" .. tostring(el:get())) end)
+speed:set_callback(function(el) print("speed=" .. tostring(el:get())) end)
+mode:set_callback(function(el) print("mode=" .. tostring(el:get())) end)
+name:set_callback(function(el) print("name=" .. tostring(el:get())) end)
+accent:set_callback(function(el) print("red=" .. tostring(el:get().r)) end)
+
+print("ui_showcase loaded")

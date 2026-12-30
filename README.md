@@ -67,6 +67,9 @@ Everything a script author needs: how scripts run, every library, event and type
       <p><sub><a href="platform/">platform/</a></sub></p>
     </td>
     <td width="50%" valign="top">
+      <h3><a href="engine/README.md">Shared engine libraries</a></h3>
+      <p>The Lua runtime every game uses: globals, UI, drawing, menu, files, common, vectors, colors and the script editor.</p>
+      <p><sub><a href="engine/">engine/</a></sub></p>
     </td>
   </tr>
 </table>
@@ -107,7 +110,7 @@ Each game's guide explains the additions to the shared engine API: [Trove](games
 
 | Game | Reference |
 |---|---|
-| Trove | [Guide and library pages](games/trove/README.md) below |
+| Trove | [Guide](games/trove/README.md), [events](games/trove/events.md), [entity](games/trove/entity.md), [network](games/trove/network.md), [chat](games/trove/chat.md) |
 | CS2 | [Guide](games/cs2/README.md), [entity](games/cs2/entity.md), [events](games/cs2/events.md), [engine](games/cs2/engine.md), [render](games/cs2/render.md), [ui](games/cs2/ui.md), [combat](games/cs2/combat.md) |
 | Warframe | [Guide](games/warframe/README.md), [engine](games/warframe/engine.md), [`game` table](games/warframe/game.md), [commands](games/warframe/commands.md) |
 | GTA5 | [Guide](games/gta5/README.md), [natives](games/gta5/natives.md), [scripts and players](games/gta5/scripts.md), [stats and tunables](games/gta5/stats.md) |
@@ -116,19 +119,15 @@ Each game's guide explains the additions to the shared engine API: [Trove](games
 
 | Page | What it has |
 |---|---|
-| [globals](games/trove/globals.md) | `print`, `require`, `load`, `loadstring` |
-| [events](games/trove/events.md) | `events.render`, `tick`, `chat_message`, `net_recv`, ... |
-| [ui](games/trove/ui.md) | `ui.create`, switches, sliders, combos, inputs, colors, buttons |
-| [render](games/trove/render.md) | drawing on the screen, world to screen |
-| [entity](games/trove/entity.md) | players, enemies and other entities from the network state |
-| [network](games/trove/network.md) | send any NetEvent, parameter builders |
-| [chat](games/trove/chat.md) | print, send, whisper, run a chat command |
-| [menu](games/trove/menu.md) | read and write the settings of the menu |
-| [files](games/trove/files.md) | read and write files in the script data folder |
-| [common](games/trove/common.md) | time, keys, notifications |
-| [vector](games/trove/vector.md) | `vector` type |
-| [color](games/trove/color.md) | `color` type |
-| [Script editor](games/trove/editor.md) | the in-game editor and its keys |
+| [globals](engine/globals.md) | `print`, `require`, `load`, `loadstring` |
+| [ui](engine/ui.md) | `ui.create`, `ui.tab`, switches, sliders, combos, inputs, colors, buttons |
+| [render](engine/render.md) | drawing on the screen, world to screen |
+| [menu](engine/menu.md) | read and write the settings of the menu |
+| [files](engine/files.md) | read and write files in the script data folder |
+| [common](engine/common.md) | time, keys, notifications |
+| [vector](engine/vector.md) | `vector` type |
+| [color](engine/color.md) | `color` type |
+| [Script editor](engine/editor.md) | the in-game editor and its keys |
 
 ## Example scripts
 

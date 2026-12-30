@@ -24,6 +24,15 @@ Save it as `hello.lua`, load it, and the page shows a "Hello" card with the two 
 
 GTA5 adds one global, `gta`, next to the engine's `ui`, `events`, `vector` and the rest.
 
+## Libraries
+
+| Page | What it has |
+|---|---|
+| [natives.md](natives.md) | Calling game natives, argument and return types, and native info |
+| [scripts.md](scripts.md) | Script globals and locals, script state and players |
+| [stats.md](stats.md) | Stats, tunables and transactions |
+| [examples/](examples/) | Complete example scripts to copy and load |
+
 ## Threading: why most calls wait
 
 Lua runs on the render thread. Natives, script globals and locals, stats and the player list may only
@@ -87,179 +96,6 @@ and are dropped when the script stops.
 
 Events arrive on the frame after they happen, in order, to every script loaded at that moment. Use the
 engine's own `events.tick`, `events.shutdown`, etc. for everything else.
-
-## Natives
-
-- `gta.natives.NAME(...)` or `gta.natives.NAMESPACE.NAME(...)`: waiting call (job only).
-- `gta.native(name, ...)`: the same by name string; `name` may be `"NAME"`, `"NS.NAME"` or the documented hash as a
-  hex string. Names ignore case.
-- `gta.native_async(callback, name, ...)`: callback form (`callback` may be `nil` to fire and forget).
-- `gta.native_info(name) -> index, args, ret, hash, name` or `nil`: the signature the library uses.
-
-Each native's argument and return types come from the game's native table (6720 natives), so numbers
-are converted to the right type:
-
-| Signature | Lua argument | After the call |
-| --- | --- | --- |
-| `int`, entity handles (`Ped`, `Vehicle`, ...) | number (a boolean counts as 0/1) | |
-| `float` | number | |
-| `BOOL` | boolean or number | |
-| `Hash` | number, or a string that is hashed with joaat | |
-| `const char*` | string or nil | |
-| `int*`, `Any*`, handle pointers | nil (0), a number, or a table of 1 to 64 numbers | returned |
-| `BOOL*` | nil or a boolean | returned |
-| `float*` | nil or a number | returned |
-| `Vector3*` | nil or a vector | returned |
-| `char*` (out buffer) | nil or a string (at most 511 chars) | returned |
-
-Results: the native's return value first (none for `void`), then one value per pointer argument, in
-argument order. A pointer argument given as a table returns a new table of the same length (the
-script-event and data-struct pattern: `gta.buffer(n)` makes a table of `n` zeros). Slot values come
-back as 32-bit signed numbers unless the upper half is used. `Vector3` returns are `vector` objects.
-A string return is `nil` for a null pointer.
-
-```lua
-gta.run(function()
-	local ped = gta.natives.PLAYER.PLAYER_PED_ID()
-	local found, z = gta.natives.MISC.GET_GROUND_Z_FOR_3D_COORD(100, 200, 1000, nil, false, false)
-	local pos = gta.natives.ENTITY.GET_ENTITY_COORDS(ped, true)
-	local model = gta.joaat("adder")
-	gta.natives.STREAMING.REQUEST_MODEL(model)
-	while not gta.natives.STREAMING.HAS_MODEL_LOADED(model) do gta.yield() end
-end)
-```
-
-Natives that need a script context of their own (e.g. a few `NETWORK` natives) behave as they do from
-the menu's own script jobs. Lua numbers are doubles, so 64-bit values (`Any` pointers returned as `p`)
-lose precision above 2^53.
-
-## Script globals and locals
-
-The same slot math as Debug > Globals / Locals, including the stack and global block bounds.
-
-- `gta.global(index) -> var`
-- `gta.script_local(script, index) -> var`; `script` is a name (`"freemode"`) or a joaat hash.
-- `var:at(offset)`: `index + offset`. `var:at(offset, size)`: `index + 1 + offset * size` (array
-  element), both return a new var.
-- `var:get_int()`, `get_int64`, `get_float`, `get_bool`, `get_string`, `get_vector` (alias
-  `get_vector3`): waiting calls; `nil` when the slot is out of reach (block not loaded, script not
-  running).
-- `var:set_int(v)`, `set_int64`, `set_float`, `set_bool`, `set_string`, `set_vector(vec)` or
-  `set_vector(x, y, z)`: queued writes, return the var. A write to an unreachable slot is dropped.
-- `var:get(type, callback)`, `var:set(type, ...)` with `type` one of `int`, `int64`, `float`, `bool`,
-  `string`, `vector`.
-- Getters take an optional trailing callback.
-
-```lua
-local tunables = gta.global(262145)
-tunables:at(1):get_int(function(v) print("tunable 1:", v) end)
-```
-
-## Scripts
-
-- `gta.script_running(name_or_hash, callback?) -> bool`
-
-## Players
-
-- `gta.players(callback?) -> { player, ... }`: every player the menu tracks in the online session
-  (outside a session the list can be empty; use `gta.self`).
-- `gta.player(id, callback?) -> player` or `nil`
-- `gta.self(callback?) -> player`: the local player (works in Story Mode).
-
-A player is a table: `id`, `name`, `is_local`, `is_host`, `ped` (0 if the ped does not exist),
-`vehicle` (0 if not in one), `position` (vector), `heading`, `health`, `rid`, `rank`, `money`,
-`latency` (milliseconds), `is_modder`. It is a snapshot from the moment the call ran. IP addresses
-and other network addresses are never exposed to scripts.
-
-## Stats
-
-As Recovery uses it, a name starting with `MPX_` is rewritten to the active character (`MP0_` / `MP1_`),
-other names are used as is.
-
-- `gta.stats.get_int(name)`, `get_float`, `get_bool`, `get_string`: waiting calls.
-- `gta.stats.set_int(name, v)`, `set_float`, `set_bool`, `set_string`: queued writes.
-- `gta.stats.get_packed_int(index)`, `get_packed_bool(index)`, `set_packed_int(index, v)`,
-  `set_packed_bool(index, v)`
-- `gta.stats.get_masked_int(name, offset, bits)`, `set_masked_int(name, value, offset, bits)`,
-  `get_masked_bool(name, offset)`, `set_masked_bool(name, offset, value)`
-
-Stat writes reach the game's servers online; use them as carefully as Recovery.
-
-## Tunables
-
-The tunables table (built once per session from the game's tunables registration). The first argument
-is the tunable's name (hashed with joaat) or its hash.
-
-- `gta.tunables.get_int(name)`, `get_float`, `get_bool`: waiting calls; `nil` while the table is not
-  built or for an unknown name.
-- `gta.tunables.set_int(name, v)`, `set_float`, `set_bool`: queued writes, dropped when unknown.
-
-## Transactions
-
-> **Ban risk:** these are real GTA Online network-shop (money and item) transactions that reach
-> Rockstar's servers. A wrong item, price or category can get the account flagged or banned; use a
-> character you can afford to lose.
-
-The `gta.transactions` functions follow the Recovery page's transactions. Transactions are always for
-the local player. Category,
-action and item arguments are names (hashed with joaat, e.g. `"CATEGORY_SERVICE"`,
-`"NET_SHOP_ACTION_SPEND"`, `"SERVICE_EARN_..."`) or hashes.
-
-- `gta.transactions.can_use_transactions(callback?) -> bool` (alias `can_use`): the shop catalog is
-  loaded (`NET_GAMESERVER_CATALOG_IS_VALID`). Waiting call.
-- `gta.transactions.create_basket(category, action) -> basket`: immediate, nothing is sent yet.
-- `basket:add_item(primary, secondary, value, stat_value, quantity) -> basket`: immediate. `secondary`
-  may be `nil` (0); `value` is the price; `quantity` at least 1; at most 16 items per basket.
-- `basket:run(callback?) -> ok, reason, status`: waiting call. Starts the basket checkout as
-  `shop_controller` and waits up to 30 s for the server's answer.
-- `gta.transactions.run_service(category, action, item, value, callback?) -> ok, reason`: waiting call.
-  Starts a service transaction; `category` must be `CATEGORY_SERVICE`, `CATEGORY_SERVICE_WITH_LIMIT`
-  or `CATEGORY_SERVICE_WITH_THRESHOLD`, `action` `NET_SHOP_ACTION_EARN` or `NET_SHOP_ACTION_SPEND`.
-  As in YimMenuV2 it is not followed: `ok` means the checkout started.
-
-Checks, as on the Recovery page: the debug and bonus earn services (`SERVICE_EARN_DEBUG`,
-`SERVICE_EARN_JBONUS*`, `SERVICE_EARN_EVOLVE`, `SERVICE_EARN_IMPULSE`) raise an error at the call,
-in a basket too; before anything is sent every item must be in the catalog, and an earn service's
-value may not exceed the item's catalog price.
-
-The results: `ok` is `true` or `false` (`nil` if the batch never ran, see Threading), `reason` one of
-
-| reason | meaning |
-| --- | --- |
-| `complete` | basket: the server accepted it (`ok` true) |
-| `started` | service: the checkout started (`ok` true) |
-| `catalog_not_valid` | the catalog is not loaded (not online yet) |
-| `item_not_found` | an item is not in the catalog |
-| `price_above_max` | an earn service's value is above its catalog price |
-| `no_shop_controller` | the `shop_controller` script is not running |
-| `basket_start_failed`, `add_item_failed`, `service_start_failed`, `checkout_failed` | the game refused that step |
-| `not_running` | the basket did not start running after checkout |
-| `failed` | the server refused the basket |
-| `timeout` | still pending after 30 s |
-| `out_of_memory` | |
-
-and `status` the basket's status number when it was followed (3 done, 0/1 pending, others failed).
-The wait does not hold up other calls: the checkout starts in the normal batch and a script-thread
-loop follows it, so other `gta` calls keep answering while a basket is pending.
-
-The names and prices below are placeholders: check a real item, its category and price on
-Recovery > Transactions first (inventory categories take the inventory slot as the primary item).
-
-```lua
-local CATEGORY, ITEM, PRICE = "CATEGORY_WEAPON", "SOME_CATALOG_ITEM", 100
-local SERVICE, COST = "SOME_SPEND_SERVICE", 500
-
-gta.run(function()
-	if not gta.transactions.can_use() then return gta.notify("Catalog not loaded", nil, "error") end
-	local basket = gta.transactions.create_basket(CATEGORY, "NET_SHOP_ACTION_BUY_ITEM")
-	basket:add_item(ITEM, nil, PRICE, 0, 1)
-	local ok, reason, status = basket:run()
-	print("basket", ok, reason, status)
-end)
-
-gta.transactions.run_service("CATEGORY_SERVICE", "NET_SHOP_ACTION_SPEND", SERVICE, COST,
-	function(ok, reason) print("service", ok, reason) end)
-```
 
 ## Misc
 

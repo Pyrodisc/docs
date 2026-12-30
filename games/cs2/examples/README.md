@@ -23,6 +23,6 @@ Complete scripts you can copy into `Documents\CS2\.pyrodisc\scripts\` and load f
 | [trace_demo.lua](trace_demo.lua) | Tracing a 500-unit ray forward from your eye and showing the result. |
 | [aim_stats.lua](aim_stats.lua) | Counting shots, hits and misses from the aim events. |
 
-The [Lua scripting guide](../README.md) explains how scripts are loaded and run, and [lua-api.md](../lua-api.md) has the full reference.
+The [Lua scripting guide](../README.md) explains how scripts are loaded and run, and [entity.md](../entity.md), [events.md](../events.md), [engine.md](../engine.md), [render.md](../render.md), [ui.md](../ui.md) and [combat.md](../combat.md) have the full reference.
 
 The examples are licensed under the [MIT License](../../../LICENSE-CODE).

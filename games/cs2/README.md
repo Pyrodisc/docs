@@ -22,13 +22,18 @@ end)
 
 Save it as `hello.lua`, load it, and the page shows a "Hello" card with the two controls. Their values are saved per script and come back on the next load.
 
-CS2 adds its own globals and namespaces on top of the engine libraries. Call `cs2.extend()` once at the top of a script that uses the additions to `render`, `events` and `entity`. The complete reference is in [lua-api.md](lua-api.md).
+CS2 adds its own globals and namespaces on top of the engine libraries. Call `cs2.extend()` once at the top of a script that uses the additions to `render`, `events` and `entity`.
 
-## Bindings overview
+## Libraries
 
-| Topic | What it has |
+| Page | What it has |
 |---|---|
-| [lua-api.md](lua-api.md) | The full CS2 reference: `cs2`, `entity`, `events`, `trace`, `simulation`, `ragebot`, `panorama`, `render`, `input`, `engine`, `console`, `nav`, `projection`, `esp`, `indicators`, `sounds`, `particles`, `log`, `json`, `database`, `clipboard`, `schema`, `netchan` |
+| [entity.md](entity.md) | Entity tables, `cs2.entity`, `cs2.events`, `cs2.chat`, `cs2.inventory`, `cs2.weapon_profiles`, `cs2.usermessage`, `cs2.map`, `cs2.status`, `cs2.network`, `cs2.lineup` |
+| [events.md](events.md) | Own events, lifecycle, gameplay hooks and `UserCmd` handles |
+| [engine.md](engine.md) | Engine libraries, `json`, `database`, `clipboard`, `globals`, `engine`, `input`, `schema`, `netchan`, `console`, logging, sounds, particles |
+| [render.md](render.md) | Rendering resources, draw helpers, projection helpers, ESP layers and indicators |
+| [ui.md](ui.md) | Menu and UI scripting, `panorama`, `cs2.hud`, `cs2.config`, `cs2.keybinds`, `cs2.banner`, `cs2.screenshot`, `cs2.commands` |
+| [combat.md](combat.md) | `trace`, `ragebot`, `simulation`, navigation |
 | [examples/](examples/) | Complete example scripts to copy and load |
 
 ## How scripts run

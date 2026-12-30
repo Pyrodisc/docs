@@ -6,7 +6,7 @@
 
 # Pyrodisc Docs
 
-**The Lua scripting API for Trove, example scripts and the Pyrodisc API guides**
+**The Lua scripting API for Trove, CS2, Warframe and GTA5, example scripts and the Pyrodisc API guides**
 
 Everything a script author needs: how scripts run, every library, event and type, and complete scripts to copy.
 
@@ -31,40 +31,57 @@ Everything a script author needs: how scripts run, every library, event and type
       <p><sub><a href="trove/README.md">trove/README.md</a></sub></p>
     </td>
     <td width="50%" valign="top">
-      <h3><a href="trove/README.md#libraries">Lua API reference</a></h3>
-      <p>One page per library: every function with its parameters, what it returns and a short example.</p>
-      <p><sub><a href="trove/">trove/</a></sub></p>
+      <h3><a href="cs2/README.md">Lua scripting for CS2</a></h3>
+      <p>The CS2 guide and the full bindings reference: entities, events, trace, simulation, rendering and more.</p>
+      <p><sub><a href="cs2/README.md">cs2/README.md</a>, <a href="cs2/lua-api.md">cs2/lua-api.md</a></sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><a href="trove/examples/README.md">Example scripts</a></h3>
-      <p>Complete scripts you can copy into your scripts folder, load and change.</p>
-      <p><sub><a href="trove/examples/">trove/examples/</a></sub></p>
+      <h3><a href="warframe/README.md">Lua scripting for Warframe</a></h3>
+      <p>The Warframe guide: the <code>game</code> table, event forwarding, feature operations and the game commands.</p>
+      <p><sub><a href="warframe/README.md">warframe/README.md</a></sub></p>
     </td>
+    <td width="50%" valign="top">
+      <h3><a href="gta5/README.md">Lua scripting for GTA5</a></h3>
+      <p>The GTA5 guide: the <code>gta</code> library for natives, script globals, players, stats, tunables and transactions.</p>
+      <p><sub><a href="gta5/README.md">gta5/README.md</a></sub></p>
+    </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3><a href="api/README.md">Pyrodisc API</a></h3>
       <p>Read Trove leaderboards, players, delves and market prices from your own program with a personal API key. This is an HTTP API and is separate from the Lua API.</p>
       <p><sub><a href="api/">api/</a></sub></p>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3><a href="nexus/README.md">Nexus</a></h3>
       <p>The Pyrodisc desktop launcher for Windows.</p>
       <p><sub><a href="nexus/">nexus/</a></sub></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3><a href="platform/README.md">Account and Market</a></h3>
       <p>Your account, the market, the forum and support tickets on pyrodisc.one.</p>
       <p><sub><a href="platform/">platform/</a></sub></p>
+    </td>
+    <td width="50%" valign="top">
     </td>
   </tr>
 </table>
 
 ## Write your first script
 
-1. Save the script below as `hello.lua` in `.pyrodisc/scripts/`, next to the game exe.
+1. Save the script below as `hello.lua` in your game's scripts folder:
+
+    | Game | Scripts folder |
+    |---|---|
+    | Trove | `Documents\Trove\.pyrodisc\scripts\` |
+    | CS2 | `Documents\CS2\.pyrodisc\scripts\` |
+    | Warframe | `Documents\Warframe\.pyrodisc\scripts\` |
+    | GTA5 | `Documents\GTA5\.pyrodisc\scripts\` |
+
 2. Open the **Scripts** page of the menu and press **Load** in the script's row.
 3. Open the script's settings icon to see its controls, and change the script from there.
 
@@ -82,9 +99,20 @@ events.render:set(function()
 end)
 ```
 
-The [Lua scripting guide](trove/README.md) explains each step, and what scripts can and cannot do.
+Each game's guide explains the additions to the shared engine API: [Trove](trove/README.md), [CS2](cs2/README.md), [Warframe](warframe/README.md) and [GTA5](gta5/README.md).
 
 ## Lua API reference
+
+### Game bindings
+
+| Game | Reference |
+|---|---|
+| Trove | [Guide and library pages](trove/README.md) below |
+| CS2 | [CS2 bindings](cs2/lua-api.md) |
+| Warframe | [Warframe `game` table and commands](warframe/README.md) |
+| GTA5 | [The `gta` library](gta5/README.md) |
+
+### Shared engine libraries
 
 | Page | What it has |
 |---|---|
@@ -104,11 +132,12 @@ The [Lua scripting guide](trove/README.md) explains each step, and what scripts 
 
 ## Example scripts
 
-| Script | What it shows |
+| Game | Scripts |
 |---|---|
-| [hello.lua](trove/examples/hello.lua) | A card with two controls and text drawn on the screen. |
-| [chat_logger.lua](trove/examples/chat_logger.lua) | Writing every chat line to a file with `files`. |
-| [player_names.lua](trove/examples/player_names.lua) | Drawing the names of nearby players with `entity` and `render`. |
+| Trove | [hello.lua](trove/examples/hello.lua), [chat_logger.lua](trove/examples/chat_logger.lua), [player_names.lua](trove/examples/player_names.lua) |
+| CS2 | [status_overlay.lua](cs2/examples/status_overlay.lua), [player_probe.lua](cs2/examples/player_probe.lua), [hud_theme.lua](cs2/examples/hud_theme.lua), [weapon_profiles.lua](cs2/examples/weapon_profiles.lua), [and more](cs2/examples/README.md) |
+| Warframe | [hello_status.lua](warframe/examples/hello_status.lua), [feature_control.lua](warframe/examples/feature_control.lua), [entity_chat.lua](warframe/examples/entity_chat.lua), [net_log.lua](warframe/examples/net_log.lua) |
+| GTA5 | The `gta` library examples are in the [GTA5 guide](gta5/README.md) |
 
 ## Read it on the site
 
@@ -120,7 +149,7 @@ Found a mistake or something unclear in a page? See [CONTRIBUTING.md](CONTRIBUTI
 
 ## Licence
 
-The text of these docs is licensed under [Creative Commons Attribution 4.0](LICENSE). The example scripts in `trove/examples/` and the code blocks in the pages are licensed under the [MIT License](LICENSE-CODE), so you can use them in your own scripts.
+The text of these docs is licensed under [Creative Commons Attribution 4.0](LICENSE). The example scripts in each game's `examples/` folder and the code blocks in the pages are licensed under the [MIT License](LICENSE-CODE), so you can use them in your own scripts.
 
 <br>
 

@@ -6,7 +6,7 @@ Thanks for helping to make the docs better. Fixes to wording, corrections, clear
 
 - **A mistake in a page** (a wrong parameter, a broken link, a typo): open a pull request with the fix, or an issue that names the page and the line.
 - **Something unclear or missing**: open an issue and say what you tried to do and what the page did not tell you.
-- **A new example script**: open a pull request that adds the `.lua` file to `trove/examples/` and a row to `trove/examples/README.md`.
+- **A new example script**: open a pull request that adds the `.lua` file to the game's `examples/` folder and a row to its `examples/README.md`.
 
 This repository is for the docs only. For a problem with your account, the launcher, the market or the game client, open a ticket on [pyrodisc.one](https://www.pyrodisc.one), look through the [help center](https://help.pyrodisc.one) or ask in [Discord](https://discord.gg/MpgUcSdNH6).
 
@@ -14,7 +14,7 @@ This repository is for the docs only. For a problem with your account, the launc
 
 - Plain, clear English in short sentences. No em dashes: use a colon, a comma, parentheses or a new sentence.
 - Describe only what exists today. No plans and no features that are not released.
-- One page per library in `trove/`. A page starts with `# name`, then one `## function` section per function with its signature in a `lua` code block, a parameter table when the parameters need explaining, and an `## Example` section at the end.
+- One page per library in a game's folder (`trove/` has the per-library pages). A page starts with `# name`, then one `## function` section per function with its signature in a `lua` code block, a parameter table when the parameters need explaining, and an `## Example` section at the end.
 - Links between pages are relative (`[events](events.md)`), so they work on GitHub and on the site.
 - Lua code is indented with tabs.
 

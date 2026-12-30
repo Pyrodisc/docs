@@ -17,6 +17,11 @@ Complete scripts you can copy into `Documents\CS2\.pyrodisc\scripts\` and load f
 | [gameplay_showcase.lua](gameplay_showcase.lua) | Gameplay hooks, aim events and the user command handles. |
 | [panorama_showcase.lua](panorama_showcase.lua) | Panorama styles, a toast, a popup and a clean restore. |
 | [weapon_profiles.lua](weapon_profiles.lua) | Own values per gun or class: read, write and clear. |
+| [hello.lua](hello.lua) | A card with two controls and text drawn on the screen. |
+| [status_bar.lua](status_bar.lua) | An overlay with the map, your health, armor and team, and the round state. |
+| [player_list.lua](player_list.lua) | Listing players within a distance limit with health and distance. |
+| [trace_demo.lua](trace_demo.lua) | Tracing a 500-unit ray forward from your eye and showing the result. |
+| [aim_stats.lua](aim_stats.lua) | Counting shots, hits and misses from the aim events. |
 
 The [Lua scripting guide](../README.md) explains how scripts are loaded and run, and [lua-api.md](../lua-api.md) has the full reference.
 

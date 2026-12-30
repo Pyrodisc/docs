@@ -24,20 +24,16 @@ Save it as `hello.lua`, load it, and the page shows a "Hello" card with the two 
 
 ## Libraries
 
+The shared engine libraries are in [engine/](../../engine/README.md): [globals](../../engine/globals.md), [ui](../../engine/ui.md), [render](../../engine/render.md), [menu](../../engine/menu.md), [files](../../engine/files.md), [common](../../engine/common.md), [vector](../../engine/vector.md), [color](../../engine/color.md) and the [Script editor](../../engine/editor.md).
+
+Trove adds these libraries and events:
+
 | Page | What it has |
 |---|---|
-| [globals](globals.md) | `print`, `require`, `load`, `loadstring` |
 | [events](events.md) | `events.render`, `tick`, `chat_message`, `net_recv`, ... |
-| [ui](ui.md) | `ui.create`, switches, sliders, combos, inputs, colors, buttons |
-| [render](render.md) | drawing on the screen, world to screen |
 | [entity](entity.md) | players, enemies and other entities from the network state |
 | [network](network.md) | send any NetEvent, parameter builders |
 | [chat](chat.md) | print, send, whisper, run a chat command |
-| [menu](menu.md) | read and write the settings of the menu |
-| [files](files.md) | read and write files in the script data folder |
-| [common](common.md) | time, keys, notifications |
-| [vector](vector.md) | `vector` type |
-| [color](color.md) | `color` type |
 
 Examples are in [examples/](examples/).
 
@@ -52,7 +48,7 @@ Examples are in [examples/](examples/).
 
 ## Script editor
 
-The file icon in a script's row (or the Editor button) opens an in-game editor with tabs, syntax highlighting, find and a live syntax check; Ctrl+S saves and Ctrl+Enter saves and reloads. See [editor.md](editor.md).
+The file icon in a script's row (or the Editor button) opens an in-game editor with tabs, syntax highlighting, find and a live syntax check; Ctrl+S saves and Ctrl+Enter saves and reloads. See [engine/editor.md](../../engine/editor.md).
 
 ## Lua console
 
@@ -74,7 +70,7 @@ Lua runs in the script's own state, so its globals and libraries are there. With
 
 ## Sandbox
 
-Scripts get `base`, `string`, `table`, `math` and `bit`. There is no `io`, `os`, `debug`, `package` or `ffi`, and no `dofile`, `loadfile` or `string.dump`. `load` and `loadstring` refuse bytecode, and so does the loader. `require("name")` loads `name.lua` from the scripts folder (`require("lib.util")` loads `lib/util.lua`). File access goes through [files](files.md), which is confined to the `data` folder inside it.
+Scripts get `base`, `string`, `table`, `math` and `bit`. There is no `io`, `os`, `debug`, `package` or `ffi`, and no `dofile`, `loadfile` or `string.dump`. `load` and `loadstring` refuse bytecode, and so does the loader. `require("name")` loads `name.lua` from the scripts folder (`require("lib.util")` loads `lib/util.lua`). File access goes through [files](../../engine/files.md), which is confined to the `data` folder inside it.
 
 The JIT compiler is compiled out: scripts run on the LuaJIT interpreter, which is plenty for UI and drawing scripts, and the `jit` library does not exist.
 

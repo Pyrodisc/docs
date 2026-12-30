@@ -27,7 +27,7 @@ Removes a callback.
 
 | Name | Arguments | Fires |
 |---|---|---|
-| `render` | none | Once per frame, inside the ImGui frame. The only place [render](render.md) draws. |
+| `render` | none | Once per frame, inside the ImGui frame. The only place [render](../../engine/render.md) draws. |
 | `tick` | none | Once per frame, before `render`. Use it for logic. |
 | `shutdown` | none | When the script is unloaded or the game closes. |
 | `world_changed` | none | When the entity state is cleared (a new world). |

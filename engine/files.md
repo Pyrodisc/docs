@@ -1,6 +1,6 @@
 # files
 
-Files live in `Documents\Trove\.pyrodisc\scripts\data\`. Paths are relative with `/` (or `\`) separators. Absolute paths, drive letters, `..`, empty segments and names that end in a dot or space are rejected. Files are limited to 8 MB.
+Files live in the `data` folder inside the game's scripts folder (`Documents\<Game>\.pyrodisc\scripts\data\`). Paths are relative with `/` (or `\`) separators. Absolute paths, drive letters, `..`, empty segments and names that end in a dot or space are rejected. Files are limited to 8 MB.
 
 ## files.read
 

@@ -1,6 +1,6 @@
 # Script editor
 
-An in-game editor for the files in the scripts folder (`Documents\Trove\.pyrodisc\scripts\`). Open it from the Scripts page: the pencil icon in a script's row opens that script in a tab, the file button in the toolbar opens the panel itself and the plus button creates a new script.
+An in-game editor for the files in the scripts folder (`Documents\<Game>\.pyrodisc\scripts\`). Open it from the Scripts page: the pencil icon in a script's row opens that script in a tab, the file button in the toolbar opens the panel itself and the plus button creates a new script.
 
 ## Panel
 

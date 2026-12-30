@@ -33,7 +33,7 @@ Everything a script author needs: how scripts run, every library, event and type
     <td width="50%" valign="top">
       <h3><a href="games/cs2/README.md">Lua scripting for CS2</a></h3>
       <p>The CS2 guide and the full bindings reference: entities, events, trace, simulation, rendering and more.</p>
-      <p><sub><a href="games/cs2/README.md">cs2/README.md</a>, <a href="games/cs2/lua-api.md">cs2/lua-api.md</a></sub></p>
+      <p><sub><a href="games/cs2/README.md">cs2/README.md</a>, <a href="games/cs2/">cs2/</a></sub></p>
     </td>
   </tr>
   <tr>
@@ -108,9 +108,9 @@ Each game's guide explains the additions to the shared engine API: [Trove](games
 | Game | Reference |
 |---|---|
 | Trove | [Guide and library pages](games/trove/README.md) below |
-| CS2 | [CS2 bindings](games/cs2/lua-api.md) |
-| Warframe | [Warframe `game` table and commands](games/warframe/README.md) |
-| GTA5 | [The `gta` library](games/gta5/README.md) |
+| CS2 | [Guide](games/cs2/README.md), [entity](games/cs2/entity.md), [events](games/cs2/events.md), [engine](games/cs2/engine.md), [render](games/cs2/render.md), [ui](games/cs2/ui.md), [combat](games/cs2/combat.md) |
+| Warframe | [Guide](games/warframe/README.md), [engine](games/warframe/engine.md), [`game` table](games/warframe/game.md), [commands](games/warframe/commands.md) |
+| GTA5 | [Guide](games/gta5/README.md), [natives](games/gta5/natives.md), [scripts and players](games/gta5/scripts.md), [stats and tunables](games/gta5/stats.md) |
 
 ### Shared engine libraries
 

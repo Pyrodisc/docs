@@ -14,7 +14,7 @@ This repository is for the docs only. For a problem with your account, the launc
 
 - Plain, clear English in short sentences. No em dashes: use a colon, a comma, parentheses or a new sentence.
 - Describe only what exists today. No plans and no features that are not released.
-- One page per library in a game's folder (`games/trove/` has the per-library pages). A page starts with `# name`, then one `## function` section per function with its signature in a `lua` code block, a parameter table when the parameters need explaining, and an `## Example` section at the end.
+- One page per library or topic in a game's folder, like `games/trove/ui.md` or `games/cs2/entity.md`. A page starts with `# name`, then one `## function` section per function with its signature in a `lua` code block, a parameter table when the parameters need explaining, and an `## Example` section at the end.
 - Links between pages are relative (`[events](events.md)`), so they work on GitHub and on the site.
 - Lua code is indented with tabs.
 
